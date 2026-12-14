@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Tarefas - Painel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-conteudo">
+      <h1>Gerenciador de Tarefas</h1>
+      <div class="topbar-usuario">
+        <span id="nome-usuario"></span>
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox">
+            <div class="slider round"></div>
+          </label>
+          <em class="theme-label">Modo Escuro</em>
+        </div>
+        <button type="button" id="btn-sair" class="btn btn-secundario">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="mensagem-global" class="alerta oculto"></div>
+
+    <section class="grid-principal">
+      <div class="painel">
+        <h2 id="titulo-form-projeto">Novo Projeto</h2>
+        <form id="form-projeto" class="formulario">
+          <input type="hidden" id="projeto-id">
+          <div class="campo">
+            <label for="projeto-nome">Nome do projeto</label>
+            <input type="text" id="projeto-nome" required placeholder="Ex.: Sistema Financeiro">
+          </div>
+          <div class="campo">
+            <label for="projeto-descricao">Descrição</label>
+            <textarea id="projeto-descricao" rows="2" placeholder="Objetivo do projeto"></textarea>
+          </div>
+          <div class="acoes-form">
+            <button type="submit" id="btn-salvar-projeto" class="btn btn-primario">Salvar Projeto</button>
+            <button type="button" id="btn-cancelar-projeto" class="btn btn-secundario oculto">Cancelar</button>
+          </div>
+        </form>
+
+        <hr class="divisor">
+
+        <h3>Projetos Cadastrados</h3>
+        <div id="lista-projetos" class="lista-itens"></div>
+      </div>
+
+      <div class="painel">
+        <h2 id="titulo-form-tarefa">Nova Tarefa</h2>
+        <form id="form-tarefa" class="formulario">
+          <input type="hidden" id="tarefa-id">
+          <div class="grid-campos">
+            <div class="campo">
+              <label for="tarefa-titulo">Título da tarefa</label>
+              <input type="text" id="tarefa-titulo" required placeholder="Ex.: Criar tela de login">
+            </div>
+            <div class="campo">
+              <label for="tarefa-projeto">Projeto</label>
+              <select id="tarefa-projeto" required>
+                <option value="">Selecione um projeto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="tarefa-descricao">Descrição</label>
+            <textarea id="tarefa-descricao" rows="2" placeholder="Detalhes da tarefa"></textarea>
+          </div>
+
+          <div class="grid-campos">
+            <div class="campo">
+              <label for="tarefa-status">Status</label>
+              <select id="tarefa-status">
+                <option value="PENDENTE">Pendente</option>
+                <option value="EM_ANDAMENTO">Em andamento</option>
+                <option value="CONCLUIDA">Concluída</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="tarefa-prioridade">Prioridade</label>
+              <select id="tarefa-prioridade">
+                <option value="BAIXA">Baixa</option>
+                <option value="MEDIA" selected>Média</option>
+                <option value="ALTA">Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="acoes-form">
+            <button type="submit" id="btn-salvar-tarefa" class="btn btn-primario">Salvar Tarefa</button>
+            <button type="button" id="btn-cancelar-tarefa" class="btn btn-secundario oculto">Cancelar</button>
+          </div>
+        </form>
+
+        <hr class="divisor">
+
+        <h3>Tarefas da Equipe</h3>
+        <div class="filtros">
+          <input type="text" id="filtro-busca" placeholder="Buscar por título ou descrição">
+          <select id="filtro-projeto">
+            <option value="">Todos os projetos</option>
+          </select>
+          <select id="filtro-status">
+            <option value="">Todos os status</option>
+            <option value="PENDENTE">Pendente</option>
+            <option value="EM_ANDAMENTO">Em andamento</option>
+            <option value="CONCLUIDA">Concluída</option>
+          </select>
+          <select id="filtro-ordem">
+            <option value="desc">Mais recentes</option>
+            <option value="asc">Mais antigas</option>
+          </select>
+          <button type="button" id="btn-filtrar" class="btn btn-secundario">Filtrar</button>
+        </div>
+
+        <div id="lista-tarefas" class="lista-itens"></div>
+
+        <div class="paginacao">
+          <button type="button" id="btn-pagina-anterior" class="btn btn-secundario">Anterior</button>
+          <span id="info-paginacao">Página 1 de 1</span>
+          <button type="button" id="btn-pagina-proxima" class="btn btn-secundario">Próxima</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/tema.js"></script>
+</body>
+</html>
